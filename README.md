@@ -418,8 +418,8 @@ Every other country is on the [coverage page](https://tvguideapi.com/coverage).
 - Documentation: [tvguideapi.com/documentation](https://tvguideapi.com/documentation)
 - API status: [tvguideapi.com/status](https://tvguideapi.com/status)
 - Bugs in this client: [open an issue](https://github.com/TVGuideAPI-com/java-sdk/issues)
-- Everything else: support@developerdata.net
+- Everything else: [tvguideapi.com/support](https://tvguideapi.com/support)
 
-The TV Guide API is run by [DeveloperData.net](https://developerdata.net). This client is MIT licensed; see [LICENSE](LICENSE). The data you read through it is under the [terms of the API](https://tvguideapi.com/terms).
+This client is MIT licensed; see [LICENSE](LICENSE). The data you read through it is under the [terms of the API](https://tvguideapi.com/terms).
 
 Also available: the [PHP client](https://github.com/TVGuideAPI-com/php-sdk) and the [Python client](https://github.com/TVGuideAPI-com/python-sdk).

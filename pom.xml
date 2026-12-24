@@ -19,13 +19,12 @@
         </license>
     </licenses>
     <organization>
-        <name>DeveloperData.net</name>
-        <url>https://developerdata.net</url>
+        <name>TV Guide API</name>
+        <url>https://tvguideapi.com</url>
     </organization>
     <developers>
         <developer>
-            <organization>DeveloperData.net</organization>
-            <email>support@developerdata.net</email>
+            <organization>TV Guide API</organization>
         </developer>
     </developers>
     <scm>
