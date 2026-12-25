@@ -45,7 +45,7 @@ for (Map<String, Object> row : tvg.countryNow("GB").list()) {
 
 ## Why the TV Guide API
 
-- 250 countries and tens of thousands of channels, from broadcasters' own guides, open XMLTV sources and our own collectors, joined to one channel registry. See [coverage by country](https://tvguideapi.com/coverage).
+- 250 countries and tens of thousands of channels, joined to one channel registry. See [coverage by country](https://tvguideapi.com/coverage).
 - Every listing checked against the other feeds for the same channel, with shifted clocks put right and the confidence said on each slot.
 - Programmes joined to their show and episode (season, number, episode name, first air date, cast), so a slot is more than a title.
 - Sport on TV: fixtures found in every country's guides, with every channel showing each match and whether it is live.
@@ -69,7 +69,7 @@ With Maven, from [JitPack](https://jitpack.io/#TVGuideAPI-com/java-sdk):
 <dependency>
     <groupId>com.github.TVGuideAPI-com</groupId>
     <artifactId>java-sdk</artifactId>
-    <version>1.0.0</version>
+    <version>v1.0.0</version>
 </dependency>
 ```
 
@@ -77,7 +77,7 @@ With Gradle:
 
 ```groovy
 repositories { maven { url 'https://jitpack.io' } }
-dependencies { implementation 'com.github.TVGuideAPI-com:java-sdk:1.0.0' }
+dependencies { implementation 'com.github.TVGuideAPI-com:java-sdk:v1.0.0' }
 ```
 
 ## Your key
@@ -371,7 +371,6 @@ Every method also has a form without `params`, for when you need none.
 | `usage(params)` | `GET /v1/usage` | [docs](https://tvguideapi.com/documentation/usage) |
 | `status(params)` | `GET /v1/status` | [docs](https://tvguideapi.com/documentation/status) |
 | `fields(params)` | `GET /v1/fields` | [docs](https://tvguideapi.com/documentation/fields) |
-| `sources(params)` | `GET /v1/sources` | [docs](https://tvguideapi.com/documentation/sources) |
 | `webhooks(params)` | `GET /v1/webhooks` | [docs](https://tvguideapi.com/documentation/webhooks) |
 | `webhook(id, params)` | `GET /v1/webhooks/{id}` | [docs](https://tvguideapi.com/documentation/webhooks-id) |
 | `deleteWebhook(id, params)` | `DELETE /v1/webhooks/{id}` | [docs](https://tvguideapi.com/documentation/delete-webhooks-id) |

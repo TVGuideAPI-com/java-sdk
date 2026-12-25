@@ -585,8 +585,10 @@ public final class TVGuideAPI {
             try { r = transport.send(method, url, h, payload); if (r == null) throw new ApiException("The transport gave no answer", 0, "network", Map.of()); }
             catch (RuntimeException e) { throw e; }
             catch (Exception e) { throw new ApiException("Could not reach the API: " + e.getMessage(), 0, "network", Map.of()); }
-            // a 429 or a 5xx is tried again, after the wait the API asks for (Retry-After)
-            if ((r.status == 429 || r.status >= 500) && attempt < retries) {
+            // a 429 or a 5xx is tried again, after the wait the API asks for (Retry-After). Not when the day's or month's
+            // calls are used, and not a POST that may have been done: it could make a webhook twice
+            boolean again = r.status == 429 ? !new String(r.body, StandardCharsets.UTF_8).contains("quota_exceeded") : r.status >= 500 && !method.equals("POST");
+            if (again && attempt < retries) {
                 int wait;
                 try { wait = Integer.parseInt(r.headers.getOrDefault("retry-after", "").trim()); } catch (NumberFormatException e) { wait = 1 << attempt; }
                 try { Thread.sleep(1000L * Math.max(1, Math.min(30, wait))); } catch (InterruptedException e) { Thread.currentThread().interrupt(); break; }

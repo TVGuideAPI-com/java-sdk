@@ -24,12 +24,16 @@
     </organization>
     <developers>
         <developer>
+            <name>TV Guide API</name>
+            <email>support@tvguideapi.com</email>
             <organization>TV Guide API</organization>
+            <organizationUrl>https://tvguideapi.com</organizationUrl>
         </developer>
     </developers>
     <scm>
         <url>https://github.com/TVGuideAPI-com/java-sdk</url>
         <connection>scm:git:https://github.com/TVGuideAPI-com/java-sdk.git</connection>
+        <developerConnection>scm:git:https://github.com/TVGuideAPI-com/java-sdk.git</developerConnection>
     </scm>
     <issueManagement>
         <system>GitHub</system>

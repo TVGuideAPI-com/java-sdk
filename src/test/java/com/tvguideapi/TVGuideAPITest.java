@@ -57,6 +57,15 @@ class TVGuideAPITest {
         assertEquals(2, f.urls.size());
     }
 
+    @Test void whatIsNotSentAgain() {
+        Fake f = new Fake().add(429, Map.of("retry-after", "9999"), "{\"error\":{\"code\":\"quota_exceeded\",\"message\":\"Used up.\"}}");
+        assertThrows(ApiException.RateLimit.class, () -> TVGuideAPI.builder().apiKey("k").transport(f).build().me());
+        assertEquals(1, f.urls.size());
+        Fake g = new Fake().add(502, Map.of(), "<html>");
+        assertThrows(ApiException.class, () -> TVGuideAPI.builder().apiKey("k").transport(g).build().testWebhook("wh_1"));
+        assertEquals(1, g.urls.size());
+    }
+
     @Test void webhookSignature() throws Exception {
         byte[] body = "{\"event\":\"listing.changed\"}".getBytes(StandardCharsets.UTF_8);
         long t = System.currentTimeMillis() / 1000;
