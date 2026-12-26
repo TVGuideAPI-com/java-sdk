@@ -28,7 +28,7 @@ import javax.crypto.spec.SecretKeySpec;
  * https://tvguideapi.com/documentation
  */
 public final class TVGuideAPI {
-    public static final String VERSION = "1.0.0";
+    public static final String VERSION = "1.0.1";
     public static final String BASE_URL = "https://api.tvguideapi.com";
 
     private final String key;

@@ -1,5 +1,5 @@
 // A whole country as an XMLTV file for Kodi, Plex, Jellyfin, TiviMate or any IPTV player.
-// Run: TVG_KEY=tvg_live_... java -cp target/tvguideapi-java-1.0.0.jar examples/XmltvExport.java GB guide.xml
+// Run: TVG_KEY=tvg_live_... java -cp target/tvguideapi-java-1.0.1.jar examples/XmltvExport.java GB guide.xml
 // Docs: https://tvguideapi.com/documentation/xmltv
 import com.tvguideapi.TVGuideAPI;
 import java.nio.file.Files;

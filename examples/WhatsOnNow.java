@@ -1,6 +1,6 @@
 // What is on now on every channel in a country, in one call.
 // Run (Java 11+, from the repository root after mvn package):
-//   TVG_KEY=tvg_live_... java -cp target/tvguideapi-java-1.0.0.jar examples/WhatsOnNow.java GB
+//   TVG_KEY=tvg_live_... java -cp target/tvguideapi-java-1.0.1.jar examples/WhatsOnNow.java GB
 // Docs: https://tvguideapi.com/documentation/countries-country-now
 import com.tvguideapi.TVGuideAPI;
 import java.util.Map;

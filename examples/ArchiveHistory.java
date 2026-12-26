@@ -1,5 +1,5 @@
 // A channel's past schedules from the archive (Archive plan), every page followed.
-// Run: TVG_KEY=tvg_archive_... java -cp target/tvguideapi-java-1.0.0.jar examples/ArchiveHistory.java ch_32gwq228 2015-12-24 2015-12-26
+// Run: TVG_KEY=tvg_archive_... java -cp target/tvguideapi-java-1.0.1.jar examples/ArchiveHistory.java ch_32gwq228 2015-12-24 2015-12-26
 // Docs: https://tvguideapi.com/documentation/channels-id-history
 import com.tvguideapi.TVGuideAPI;
 import java.util.Map;

@@ -16,7 +16,7 @@ The official Java client for the [TV Guide API](https://tvguideapi.com): worldwi
 TVGuideAPI tvg = new TVGuideAPI(System.getenv("TVG_KEY"));
 
 for (Map<String, Object> row : tvg.countryNow("GB").list()) {
-    System.out.println(row.get("name") + ": " + ((Map<?, ?>) row.get("now")).get("title"));
+    if (row.get("now") instanceof Map) System.out.println(row.get("name") + ": " + ((Map<?, ?>) row.get("now")).get("title"));
 }
 ```
 
@@ -69,7 +69,7 @@ With Maven, from [JitPack](https://jitpack.io/#TVGuideAPI-com/java-sdk):
 <dependency>
     <groupId>com.github.TVGuideAPI-com</groupId>
     <artifactId>java-sdk</artifactId>
-    <version>v1.0.0</version>
+    <version>v1.0.1</version>
 </dependency>
 ```
 
@@ -77,7 +77,7 @@ With Gradle:
 
 ```groovy
 repositories { maven { url 'https://jitpack.io' } }
-dependencies { implementation 'com.github.TVGuideAPI-com:java-sdk:v1.0.0' }
+dependencies { implementation 'com.github.TVGuideAPI-com:java-sdk:v1.0.1' }
 ```
 
 ## Your key
@@ -137,7 +137,7 @@ tvg.channelNext("ch_32gwq228", Map.of("count", 5));
 
 // programmes airing live, and new series and season premieres
 tvg.live(Map.of("country", "GB"));
-tvg.premieres(Map.of("country", "GB", "days", 7));
+tvg.premieres(Map.of("country", "GB", "date", "2026-12-26"));
 ```
 
 Docs: [country now](https://tvguideapi.com/documentation/countries-country-now), [tonight](https://tvguideapi.com/documentation/countries-country-tonight), [now](https://tvguideapi.com/documentation/now), [next](https://tvguideapi.com/documentation/next), [channel now](https://tvguideapi.com/documentation/channels-id-now), [live](https://tvguideapi.com/documentation/live), [premieres](https://tvguideapi.com/documentation/premieres).
@@ -179,12 +179,12 @@ Docs: [countries](https://tvguideapi.com/documentation/countries), [a country](h
 
 ```java
 // football on TV in the UK this week, with every channel showing each match
-for (Map<String, Object> e : tvg.events(Map.of("country", "GB", "sport", "football", "days", 7)).list()) {
+for (Map<String, Object> e : tvg.events(Map.of("country", "GB", "sport", "football", "from", "2026-12-26", "to", "2027-01-02")).list()) {
     Response who = tvg.eventBroadcasts(String.valueOf(e.get("id")), Map.of("country", "GB"));
 }
 
 tvg.liveEvents(Map.of("country", "US"));
-tvg.upcomingEvents(Map.of("sport", "basketball"));
+tvg.upcomingEvents(Map.of("country", "GB", "hours", 48));
 tvg.sports();
 tvg.leagues(Map.of("sport", "football"));
 
@@ -207,8 +207,8 @@ tvg.show(id);
 tvg.showEpisodes(id);
 tvg.showCast(id);
 tvg.showAirings(id);        // where and when it airs next, every channel and country
-tvg.episode("ep_123");
-tvg.episodeAirings("ep_123");
+tvg.episode("ep_6mkf54vj");
+tvg.episodeAirings("ep_6mkf54vj");
 tvg.networks(Map.of("country", "GB"));
 tvg.streaming();
 ```
@@ -225,7 +225,7 @@ On the Archive plan, any channel's past schedules over any window of up to 31 da
 tvg.history("ch_32gwq228", "2015-12-24", "2015-12-26");
 
 // every past airing of a show
-tvg.showHistory("show_4821");
+tvg.showHistory("sh_yhtnwyzy", Map.of("from", "2026-11-01", "to", "2026-11-30"));
 ```
 
 Docs: [channel history](https://tvguideapi.com/documentation/channels-id-history), [show history](https://tvguideapi.com/documentation/shows-id-history). How far back each country goes is on its [coverage page](https://tvguideapi.com/coverage).
